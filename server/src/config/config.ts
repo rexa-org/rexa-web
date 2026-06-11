@@ -17,18 +17,21 @@ export const CONFIG = {
     JWT_SECRET: process.env.JWT_SECRET,
     JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
     
-    // CORS
-    CORS_ORIGIN: isDevelopment 
-        ? [
+    // CORS — single source of truth for allowed frontend origins
+    CORS_ORIGIN: [
+        'https://rex-beige.vercel.app',
+        'https://srees-rex.vercel.app',
+        'https://rexa.sreecharandesu.in',
+        'https://rex-api-two.vercel.app',
+        ...(isDevelopment ? [
             'http://localhost:5173',
             'http://localhost:5000',
+            'http://localhost:5005',
             'http://127.0.0.1:5173',
-            'http://127.0.0.1:5000'
-          ]
-        : [
-            'https://rex-beige.vercel.app',
-            'https://rex-api-two.vercel.app'
-          ],
+            'http://127.0.0.1:5000',
+            'http://127.0.0.1:5005',
+        ] : []),
+    ],
     
     // Rate Limiting
     RATE_LIMIT_ENABLED: process.env.RATE_LIMIT_ENABLED === 'true',

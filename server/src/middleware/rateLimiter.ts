@@ -11,6 +11,14 @@ export const authLimiter = rateLimit({
     max: 5
 });
 
+export const waitlistLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 hour
+    max: 10,
+    message: { message: 'Too many waitlist signups from this IP. Please try again later.' },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
 export const redeemLimiter = CONFIG.RATE_LIMIT_ENABLED 
     ? rateLimit({
         windowMs: CONFIG.RATE_LIMIT_WINDOW,

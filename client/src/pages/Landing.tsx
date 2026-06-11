@@ -12,12 +12,20 @@ export const Landing = () => {
 
   const handleWaitlistSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) return;
 
     try {
       setSubmitting(true);
-      const res = await waitlistApi.join(email);
-      toast.success(res.data.message || 'Joined waitlist successfully! 🚀');
+      const res = await waitlistApi.join(trimmedEmail);
+      const message = res.data.message || 'Joined waitlist successfully! 🚀';
+
+      if (res.data.alreadyExists) {
+        toast(message, { icon: 'ℹ️' });
+      } else {
+        toast.success(message);
+      }
+
       setEmail('');
     } catch (err: any) {
       const errMsg = err.response?.data?.message || 'Failed to join waitlist. Please try again.';

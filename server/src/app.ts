@@ -20,29 +20,18 @@ app.use(helmet());
 app.use(mongoSanitize());
 app.use(hpp());
 
-// Global CORS configuration
-const allowedOrigins = [
-    // Production URLs
-    'https://srees-rex.vercel.app',
-    'https://rex-api-two.vercel.app',
-    'https://rexa.sreecharandesu.in',
-    // Local development URLs
-    'http://localhost:5173',
-    'http://localhost:5000',
-    'http://127.0.0.1:5173',
-    'http://127.0.0.1:5000'
-];
+const allowedOrigins = CONFIG.CORS_ORIGIN;
 
 // CORS middleware configuration
 const corsOptions = {
-    origin: function (origin: string | undefined, callback: any) {
-        // Allow requests with no origin (like mobile apps, curl, postman)
+    origin: function (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) {
+        // Allow requests with no origin (curl, Postman, server-to-server)
         if (!origin || allowedOrigins.includes(origin)) {
             callback(null, true);
-        } else {
-            console.log('Blocked origin:', origin);
-            callback(new Error('Not allowed by CORS'));
+            return;
         }
+        console.log('Blocked origin:', origin);
+        callback(null, false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
