@@ -196,6 +196,8 @@ export const Landing = () => {
         .footer-links a { font-size:13px; color:var(--text-muted); text-decoration:none; transition:color 0.2s; }
         .footer-links a:hover { color:var(--text-primary); }
         .footer-copy { font-size:13px; color:var(--text-muted); }
+        .footer-credit { color:inherit; text-decoration:none; transition:color 0.2s; }
+        .footer-credit:hover { color:var(--text-primary); }
 
         /* TICKER */
         .ticker-wrap { overflow:hidden; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:14px 0; background:var(--white); }
@@ -807,7 +809,10 @@ export const Landing = () => {
       {/* FOOTER */}
       <footer className="landing-footer">
         <a href="#" className="footer-logo">reXa</a>
-        <div className="footer-copy">© 2026 reXa. All rights reserved.</div>
+        <div className="footer-copy">
+          © 2026 reXa. All rights reserved. · Built by{' '}
+          <a href="https://www.sreecharandesu.in" target="_blank" rel="noopener noreferrer" className="footer-credit">SreeCharan Desu</a>
+        </div>
       </footer>
     </div>
   );
